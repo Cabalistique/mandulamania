@@ -35,6 +35,7 @@
       border-radius: 10px;
       box-shadow: 0 0 8px rgba(0,0,0,0.2);
       transition: transform 0.3s ease;
+      cursor: pointer;
     }
     .nuts img:hover {
       transform: scale(1.1);
@@ -44,6 +45,14 @@
       margin-top: 30px;
       max-width: 250px;
       filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));
+    }
+    #price-info {
+      margin-top: 30px;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #ba2d2d;
+      min-height: 1.5em;
+      transition: opacity 0.3s ease;
     }
     footer {
       margin-top: 50px;
@@ -56,8 +65,8 @@
   <h1>MandulaMánia Karácsony</h1>
   
   <!-- Karácsonyfa SVG -->
-  <div class="tree">
-    <svg viewBox="0 0 64 64" width="200" height="200" aria-label="Karácsonyfa" role="img">
+  <div class="tree" aria-label="Karácsonyfa" role="img">
+    <svg viewBox="0 0 64 64" width="200" height="200">
       <polygon points="32,4 4,44 18,44 10,56 26,56 22,62 42,62 38,56 54,56 46,44 60,44" fill="#064c11"/>
       <rect x="26" y="56" width="12" height="6" fill="#7f4a00"/>
       <circle cx="22" cy="20" r="3" fill="#ba2d2d"/>
@@ -68,14 +77,17 @@
     </svg>
   </div>
 
-  <!-- Dió, mandula képek -->
-  <div class="nuts">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Walnut_-_whole_and_halves.jpg" alt="Dió" title="Dió" />
-    <img src="https://upload.wikimedia.org/wikipedia/commons/2/29/Mandel.jpg" alt="Mandula" title="Mandula" />
-    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Hazelnuts_in_shell_and_out_of_shell.jpg" alt="Mogyoró" title="Mogyoró" />
+  <!-- Dió, mandula, mogyoró képek kattinthatóan -->
+  <div class="nuts" role="list">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Walnut_-_whole_and_halves.jpg" alt="Dió" title="Dió" role="listitem" tabindex="0" onclick="showPrice('dio')" onkeypress="if(event.key==='Enter') showPrice('dio')" />
+    <img src="https://upload.wikimedia.org/wikipedia/commons/2/29/Mandel.jpg" alt="Mandula" title="Mandula" role="listitem" tabindex="0" onclick="showPrice('mandula')" onkeypress="if(event.key==='Enter') showPrice('mandula')" />
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3a/Hazelnuts_in_shell_and_out_of_shell.jpg" alt="Mogyoró" title="Mogyoró" role="listitem" tabindex="0" onclick="showPrice('mogyoro')" onkeypress="if(event.key==='Enter') showPrice('mogyoro')" />
   </div>
 
-  <!-- Kislány olvas könyvet SVG (egyszerűsített rajz) -->
+  <!-- Ár megjelenítő -->
+  <div id="price-info" aria-live="polite" role="status"></div>
+
+  <!-- Kislány olvas könyvet SVG -->
   <div>
     <svg class="girl" viewBox="0 0 64 64" width="250" height="250" aria-label="Kislány olvas könyvet" role="img" >
       <circle cx="32" cy="14" r="10" fill="#fdd7b0"/>
@@ -90,5 +102,18 @@
   <footer>  
     <p>Kellemes Karácsonyi Ünnepeket kíván a MandulaMánia csapata!</p>
   </footer>
+
+  <script>
+    function showPrice(item) {
+      const prices = {
+        mandula: 'Mandula: 4000 Ft/kg',
+        dio: 'Dió: 3500 Ft/kg',
+        mogyoro: 'Mogyoró: 4000 Ft/kg',
+      };
+      const priceInfo = document.getElementById('price-info');
+      priceInfo.textContent = prices[item] || '';
+    }
+  </script>
 </body>
 </html>
+
